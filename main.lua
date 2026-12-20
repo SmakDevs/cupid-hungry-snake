@@ -30,7 +30,7 @@ function love.draw() ---------------------------------------
   end
 end
 
-function snakemove() --------------------------------------
+function snakemove() -----------------------------------------
   for i = #snake, 2, -1 do
     snake[i].x = snake[i - 1].x
     snake[i].y = snake[i - 1].y
@@ -50,17 +50,19 @@ function love.update(dt) ---------------------------------------
   -- Movement
   movetimer = movetimer + dt
   if movetimer >= movedelay then
-
-    if love.keyboard.isDown("w") then
-      direction = "up"
-    elseif love.keyboard.isDown("s") then
-      direction = "down"
-    elseif love.keyboard.isDown("a") then
-      direction = "left"
-    elseif love.keyboard.isDown("d") then
-      direction = "right"
-    end
     snakemove()
     movetimer = 0
+  end
+end
+
+function love.keypressed(key) ---------------------------------------------
+  if key == "w" and direction ~= "down" then
+    direction = "up"
+  elseif key == "s" and direction ~= "up" then
+    direction = "down"
+  elseif key == "a" and direction ~= "right" then
+    direction = "left"
+  elseif key == "d" and direction ~= "left" then
+    direction = "right"
   end
 end
