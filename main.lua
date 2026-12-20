@@ -1,4 +1,7 @@
 function love.load() --------------------------------------
+  bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 30)
+  smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 12)
+  gameover = false
   love.window.setMode(800, 600)
   cellsize = 20
 
@@ -15,6 +18,15 @@ snake = {
 end
 
 function love.draw() ---------------------------------------
+  -- Game Over
+  if gameover then
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.setFont(bigfont)
+    love.graphics.printf("Game Over", 0, 250, 800, "center")
+    love.graphics.setFont(smallfont)
+    love.graphics.printf("Maybe skill issue", 0, 300, 800, "center")
+    love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
+  end
   love.graphics.setBackgroundColor(0.1, 0.1, 0.1)
 
   -- Snak Visual
@@ -51,7 +63,16 @@ function love.update(dt) ---------------------------------------
   movetimer = movetimer + dt
   if movetimer >= movedelay then
     snakemove()
+    boundry()
     movetimer = 0
+  end
+  if not gameover then
+    movetimer = movetimer + dt
+    if movetimer >= movedelay then
+      snakemove()
+      boundry()
+      movetimer = 0
+    end
   end
 end
 
@@ -65,4 +86,26 @@ function love.keypressed(key) ---------------------------------------------
   elseif key == "d" and direction ~= "left" then
     direction = "right"
   end
+  if key == "r" and gameover then
+    resetGame()
+  end
 end
+
+function boundry()
+  if snake[1].x < 0 or snake[1].x >= 40 or snake[1].y < 0 or snake[1].y >= 30 then
+    gameover = true
+    print("Game Over")
+  end
+end
+
+function resetGame()
+  snake = {
+    {x = 10, y = 10},
+    {x = 9, y = 10},
+    {x = 8, y = 10}
+  }
+  direction = "right"
+  movetimer = 0
+  gameover = false
+end
+
