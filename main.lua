@@ -13,9 +13,12 @@ function love.load() --------------------------------------
     y = 15
   }
   ----------
+
+
+  back = love.graphics.newImage("sprites/back.png")
   apple = love.graphics.newImage("sprites/apple.png")
   eat = love.audio.newSource("sfx/eat.wav", "static")
-  bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 30)
+  bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 56)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 12)
   gameover = false
   gameState = "menu"
@@ -35,11 +38,20 @@ end
 
 function love.draw() ---------------------------------------
   love.graphics.setBackgroundColor(0.1, 0.1, 0.1)
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(
+    back,
+    0,
+    0,
+    0,
+    800 / back:getWidth(),
+    600 / back:getHeight()
+  )
   if gameState == "menu" then
     Menu.draw()
   elseif gameState == "playing" or gameState == "gameover" then
     -- Score
-    love.graphics.setColor(1, 1, 1)
+    love.graphics.setColor(0, 0, 0)
     love.graphics.setFont(smallfont)
     love.graphics.print("Growth: " ..score, 10, 10)
     -- Food
@@ -49,21 +61,23 @@ function love.draw() ---------------------------------------
         apple,
         food.x * cellsize,
         food.y * cellsize,
-        0
+        0,
+        cellsize / apple:getWidth(),
+        cellsize / apple:getHeight()
       )
     end
     -- Game Over
     if gameover then
-      love.graphics.setColor(1, 1, 1)
+      love.graphics.setColor(0, 0, 0)
       love.graphics.setFont(bigfont)
-      love.graphics.printf("Game Over", 0, 250, 800, "center")
+      love.graphics.printf("Game Over", 0, 200, 800, "center")
       love.graphics.setFont(smallfont)
       love.graphics.printf("Maybe skill issue", 0, 300, 800, "center")
       love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
     end
     -- Snak Visual
     for i, segment in ipairs(snake) do
-      love.graphics.setColor(0.2, 0.9, 0.2)
+      love.graphics.setColor(139, 128, 0)
       love.graphics.rectangle(
         "fill",
         segment.x * cellsize,
@@ -122,6 +136,7 @@ function love.update(dt) ---------------------------------------
       -- Snake
       if not gameover and snake[1].x == food.x and snake[1].y == food.y then
         grow = true
+        love.audio.play(eat)
         score = score + 1
         spawnfood()
       end
