@@ -133,6 +133,13 @@ function love.update(dt) ---------------------------------------
     if movetimer >= movedelay then
       snakemove()
       boundry()
+      -- Snake Sucide
+      for i = 2, #snake do
+        if snake[1].x == snake[i].x and snake[1].y == snake[i].y then
+          gameover = true
+          gameState = "gameover"
+        end
+      end
       -- Snake
       if not gameover and snake[1].x == food.x and snake[1].y == food.y then
         grow = true

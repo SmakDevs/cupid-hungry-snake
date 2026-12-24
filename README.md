@@ -1,6 +1,6 @@
 # Hungry Snake!
 
-[![Hungry Snake!](https://cupid.hackclub.com/api/games/wdk2ex9sj3/thumbnail.png?v=161be04611d4)](https://cupid.hackclub.com/play/wdk2ex9sj3)
+[![Hungry Snake!](https://cupid.hackclub.com/api/games/wdk2ex9sj3/thumbnail.png?v=03ccc6fa9a92)](https://cupid.hackclub.com/play/wdk2ex9sj3)
 
 Eat what ever in your way
 This snake is very Hungry
